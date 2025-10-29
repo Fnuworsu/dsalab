@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.name }}'s Dashboard - {{ super() }}{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 300px; gap: 2rem;">
+    <!-- Main Content -->
+    <div>
+        <h2>Welcome, {{ student.name }}!</h2>
+        <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+        
+        <!-- My Courses -->
+        <div class="card">
+            <h3>My Enrolled Courses ({{ enrolled_courses|length }})</h3>
+            {% if enrolled_courses %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Course ID</th>
+                            <th>Course Name</th>
+                            <th>Instructor</th>
+                            <th>Schedule</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in enrolled_courses %}
+                        <tr>
+                            <td>{{ course.course_id }}</td>
+                            <td>{{ course.name }}</td>
+                            <td>{{ course.instructor }}</td>
+                            <td>{{ course.schedule }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('drop_student_course', student_id=student.student_id, course_id=course.course_id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-danger" 
+                                            style="padding: 0.25rem 0.5rem; font-size: 0.875rem;"
+                                            onclick="return confirm('Are you sure you want to drop {{ course.name }}?')">
+                                        Drop
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>You are not enrolled in any courses yet.</p>
+                <p>Browse available courses below to get started!</p>
+            {% endif %}
+        </div>
+
+        <!-- Available Courses -->
+        <div class="card" style="margin-top: 2rem;">
+            <h3>Available Courses for Enrollment</h3>
+            {% if available_courses %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Course ID</th>
+                            <th>Course Name</th>
+                            <th>Instructor</th>
+                            <th>Schedule</th>
+                            <th>Spots Left</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in available_courses %}
+                        <tr>
+                            <td>{{ course.course_id }}</td>
+                            <td>{{ course.name }}</td>
+                            <td>{{ course.instructor }}</td>
+                            <td>{{ course.schedule }}</td>
+                            <td>
+                                {% if course.is_full %}
+                                    <span class="status full">FULL</span>
+                                {% else %}
+                                    {{ course.available_spots }} spots
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if not course.is_full %}
+                                    <form method="POST" action="{{ url_for('enroll_in_course', student_id=student.student_id, course_id=course.course_id) }}" style="display: inline;">
+                                        <button type="submit" class="btn" 
+                                                style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">
+                                            Enroll
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span style="color: #999;">Full</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>You are enrolled in all available courses!</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div>
+        <div class="card">
+            <h3>Quick Stats</h3>
+            <p><strong>Enrolled Courses:</strong> {{ enrolled_courses|length }}</p>
+            <p><strong>Available Courses:</strong> {{ available_courses|length }}</p>
+            <p><strong>Max Courses Allowed:</strong> 8</p>
+            
+            {% set remaining = 8 - enrolled_courses|length %}
+            {% if remaining > 0 %}
+                <p><strong>Can Still Enroll:</strong> {{ remaining }} more</p>
+                <div style="background: #d4edda; padding: 0.5rem; border-radius: 5px; margin-top: 1rem;">
+                    <small>✓ You can enroll in {{ remaining }} more course{{ 's' if remaining != 1 else '' }}</small>
+                </div>
+            {% else %}
+                <div style="background: #fff3cd; padding: 0.5rem; border-radius: 5px; margin-top: 1rem;">
+                    <small>⚠ You've reached the maximum course limit</small>
+                </div>
+            {% endif %}
+        </div>
+
+
+
+        <div class="card" style="margin-top: 1rem;">
+            <h3>Course Enrollment Rules</h3>
+            <ul style="font-size: 0.9em;">
+                <li>Maximum 8 courses per student</li>
+                <li>No duplicate enrollments</li>
+                <li>Schedule conflicts prevented</li>
+                <li>Course capacity limits enforced</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

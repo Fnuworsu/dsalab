@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Welcome to University Course Registration Portal</h2>
+    <p>Your one-stop platform for course enrollment and academic scheduling. As a student, you can:</p>
+    
+    <ul style="margin: 1rem 0; padding-left: 2rem;">
+        <li><strong>Create Account:</strong> Sign up with your student ID and name</li>
+        <li><strong>Browse Courses:</strong> View all available courses with schedules and availability</li>
+        <li><strong>Enroll in Classes:</strong> Register for courses that fit your schedule</li>
+        <li><strong>Manage Schedule:</strong> Drop courses and adjust your enrollment</li>
+        <li><strong>Track Progress:</strong> View your enrolled courses and academic load</li>
+    </ul>
+    
+    <h3>Key Features:</h3>
+    <ul style="margin: 1rem 0; padding-left: 2rem;">
+        <li><strong>Schedule Conflict Prevention:</strong> Automatic detection of time conflicts</li>
+        <li><strong>Course Capacity Management:</strong> Configurable limits (default: 30 students per course)</li>
+        <li><strong>Enhanced Data Validation:</strong> Comprehensive input validation and error handling</li>
+        <li><strong>System Analytics:</strong> Real-time statistics and integrity monitoring</li>
+        <li><strong>CSV File Storage:</strong> Persistent data storage with automatic backup</li>
+        <li><strong>Duplicate Prevention:</strong> Prevents duplicate enrollments and IDs</li>
+        <li><strong>Student Enrollment Limits:</strong> Maximum 8 courses per student</li>
+    </ul>
+    
+    <div style="margin-top: 2rem; text-align: center;">
+        <h3>Get Started Today!</h3>
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+            <a href="{{ url_for('signup') }}" class="btn" style="font-size: 1.1em; padding: 1rem 2rem;">
+                🎓 Sign Up as Student
+            </a>
+            <a href="{{ url_for('login') }}" class="btn" style="background: #3498db; font-size: 1.1em; padding: 1rem 2rem;">
+                🔐 Student Login
+            </a>
+        </div>
+        
+        <div style="margin-top: 1.5rem;">
+            <p style="color: #666; font-style: italic;">
+                📚 Course browsing and enrollment available after login
+            </p>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 2rem;">
+    <div class="card">
+        <h3>Technical Details</h3>
+        <p><strong>Classes Implemented:</strong></p>
+        <ul style="margin-top: 0.5rem;">
+            <li>Student Class (ID, name, registered courses)</li>
+            <li>Course Class (ID, name, instructor, capacity)</li>  
+            <li>EnrollmentSystem Class (manages all operations)</li>
+        </ul>
+        <p><strong>Lab Requirements:</strong> ✅ All functional requirements met</p>
+    </div>
+    
+    <div class="card">
+        <h3>System Information</h3>
+        <p><strong>Data Storage:</strong> CSV Files (students.csv, courses.csv, enrollments.csv)</p>
+        <p><strong>Data Structures:</strong> Dictionaries, Sets, Lists</p>
+        <p><strong>Max Courses per Student:</strong> 8 courses</p>
+        <p><strong>Privacy:</strong> Only you can see your enrollment data</p>
+    </div>
+</div>
+{% endblock %}

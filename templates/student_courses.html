@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.name }}'s Courses - {{ super() }}{% endblock %}
+
+{% block content %}
+<h2>{{ student.name }}'s Enrolled Courses</h2>
+<p><strong>Student ID:</strong> {{ student.student_id }}</p>
+
+{% if courses %}
+    <table>
+        <thead>
+            <tr>
+                <th>Course ID</th>
+                <th>Course Name</th>
+                <th>Instructor</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.course_id }}</td>
+                <td>{{ course.name }}</td>
+                <td>{{ course.instructor }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('drop_course') }}" style="display: inline;">
+                        <input type="hidden" name="student_id" value="{{ student.student_id }}">
+                        <input type="hidden" name="course_id" value="{{ course.course_id }}">
+                        <button type="submit" class="btn btn-danger" 
+                                style="padding: 0.25rem 0.5rem; font-size: 0.875rem;"
+                                onclick="return confirm('Are you sure you want to drop this course?')">
+                            Drop
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="card">
+        <p>{{ student.name }} is not enrolled in any courses yet.</p>
+        <a href="{{ url_for('enroll') }}" class="btn">Enroll in Course</a>
+    </div>
+{% endif %}
+
+<div style="margin-top: 2rem;">
+    <a href="{{ url_for('students') }}" class="btn">Back to Students</a>
+    {% if courses %}
+        <a href="{{ url_for('enroll') }}" class="btn" style="margin-left: 1rem;">Enroll in Another Course</a>
+    {% endif %}
+</div>
+{% endblock %}

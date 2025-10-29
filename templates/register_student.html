@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Register Student - {{ super() }}{% endblock %}
+
+{% block content %}
+<h2>Register New Student</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="student_id">Student ID:</label>
+        <input type="text" id="student_id" name="student_id" required 
+               placeholder="e.g., S101, STU001, etc.">
+    </div>
+    
+    <div class="form-group">
+        <label for="name">Student Name:</label>
+        <input type="text" id="name" name="name" required 
+               placeholder="Enter full name">
+    </div>
+    
+    <button type="submit" class="btn">Register Student</button>
+    <a href="{{ url_for('students') }}" class="btn" style="background: #6c757d; margin-left: 1rem;">Cancel</a>
+</form>
+
+<div class="card" style="margin-top: 2rem;">
+    <h3>Registration Guidelines</h3>
+    <ul>
+        <li>Student ID must be unique</li>
+        <li>Both fields are required</li>
+        <li>Once registered, students can enroll in courses</li>
+        <li>Student information is automatically saved to CSV file</li>
+    </ul>
+</div>
+{% endblock %}

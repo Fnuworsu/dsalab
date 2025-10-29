@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}System Statistics - {{ super() }}{% endblock %}
+
+{% block content %}
+<h2>System Statistics & Analytics</h2>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+    <div class="card">
+        <h3>Overview</h3>
+        <p><strong>Total Students:</strong> {{ stats.total_students }}</p>
+        <p><strong>Total Courses:</strong> {{ stats.total_courses }}</p>
+        <p><strong>Total Enrollments:</strong> {{ stats.total_enrollments }}</p>
+    </div>
+    
+    <div class="card">
+        <h3>Course Capacity</h3>
+        <p><strong>Full Courses:</strong> {{ stats.full_courses }}</p>
+        <p><strong>Capacity Utilization:</strong> {{ stats.capacity_utilization }}%</p>
+        {% if stats.capacity_utilization < 50 %}
+            <p style="color: #27ae60;">✓ Good availability</p>
+        {% elif stats.capacity_utilization < 80 %}
+            <p style="color: #f39c12;">⚠ Moderate utilization</p>
+        {% else %}
+            <p style="color: #e74c3c;">⚠ High utilization</p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <h3>Student Engagement</h3>
+        <p><strong>Students with No Courses:</strong> {{ stats.students_with_no_courses }}</p>
+        <p><strong>Average Courses per Student:</strong> {{ stats.average_courses_per_student }}</p>
+        {% if stats.students_with_no_courses > 0 %}
+            <p style="color: #f39c12;">⚠ {{ stats.students_with_no_courses }} students not enrolled</p>
+        {% else %}
+            <p style="color: #27ae60;">✓ All students are enrolled</p>
+        {% endif %}
+    </div>
+</div>
+
+{% if integrity_errors %}
+    <div class="card" style="border-left: 4px solid #e74c3c;">
+        <h3 style="color: #e74c3c;">Data Integrity Issues</h3>
+        <p>The following issues were found in the system data:</p>
+        <ul style="margin-top: 1rem;">
+            {% for error in integrity_errors %}
+                <li style="color: #e74c3c;">{{ error }}</li>
+            {% endfor %}
+        </ul>
+        <p style="margin-top: 1rem; color: #666;">
+            <strong>Recommendation:</strong> Please review and correct these issues to ensure data consistency.
+        </p>
+    </div>
+{% else %}
+    <div class="card" style="border-left: 4px solid #27ae60;">
+        <h3 style="color: #27ae60;">✓ Data Integrity Check</h3>
+        <p>All system data is consistent and error-free.</p>
+    </div>
+{% endif %}
+
+<div class="card">
+    <h3>System Health Indicators</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        <div>
+            <h4>Enrollment Distribution</h4>
+            {% if stats.average_courses_per_student < 2 %}
+                <span class="status" style="background: #f8d7da; color: #721c24;">Low Engagement</span>
+                <p style="font-size: 0.9em; margin-top: 0.5rem;">Students are taking few courses on average.</p>
+            {% elif stats.average_courses_per_student > 6 %}
+                <span class="status" style="background: #fff3cd; color: #856404;">High Load</span>
+                <p style="font-size: 0.9em; margin-top: 0.5rem;">Students may be overloaded with courses.</p>
+            {% else %}
+                <span class="status available">Balanced</span>
+                <p style="font-size: 0.9em; margin-top: 0.5rem;">Good course load distribution.</p>
+            {% endif %}
+        </div>
+        
+        <div>
+            <h4>Course Availability</h4>
+            {% if stats.full_courses == 0 %}
+                <span class="status available">Excellent</span>
+                <p style="font-size: 0.9em; margin-top: 0.5rem;">All courses have available spots.</p>
+            {% elif stats.full_courses < stats.total_courses * 0.3 %}
+                <span class="status" style="background: #d4edda; color: #155724;">Good</span>
+                <p style="font-size: 0.9em; margin-top: 0.5rem;">Most courses have availability.</p>
+            {% else %}
+                <span class="status" style="background: #f8d7da; color: #721c24;">Limited</span>
+                <p style="font-size: 0.9em; margin-top: 0.5rem;">Many courses are at capacity.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 2rem;">
+    <h3>Quick Actions</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="{{ url_for('courses') }}" class="btn">View All Courses</a>
+        <a href="{{ url_for('students') }}" class="btn">View All Students</a>
+        <a href="{{ url_for('add_course') }}" class="btn">Add New Course</a>
+        <a href="{{ url_for('register_student') }}" class="btn">Register Student</a>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 2rem;">
+    <h3>Export Data</h3>
+    <p>System data is automatically saved in CSV format:</p>
+    <ul style="margin-top: 1rem;">
+        <li><strong>students.csv</strong> - All student information</li>
+        <li><strong>courses.csv</strong> - All course details</li>
+        <li><strong>enrollments.csv</strong> - All enrollment records</li>
+    </ul>
+</div>
+{% endblock %}
